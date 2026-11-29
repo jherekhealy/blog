@@ -14,9 +14,16 @@
 		
 		
 		
-			<lastBuildDate>Tue, 25 Aug 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://jherekhealy.github.io/blog/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Linear total variance interpolation can create butterfly arbitrage</title>
+				<link>https://jherekhealy.github.io/blog/post/linear_total_variance_butterfly_arbitrage/</link>
+				<pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate><author>jherekhealy@protonmail.com (Jherek Healy)</author>
+				<guid>https://jherekhealy.github.io/blog/post/linear_total_variance_butterfly_arbitrage/</guid>
+				<description>&lt;p&gt;Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance $w = \sigma^2 T$ along fixed forward log-moneyness $y = \ln(K/F)$, also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each $y$.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Burley Scrambling Beyond the Fourth Dimension – The Return</title>
 				<link>https://jherekhealy.github.io/blog/post/burley_scrambling_beyond_the_fourth_dimension_part2/</link>

@@ -47,7 +47,7 @@
   <meta name="twitter:site" content="@JherekHealy" />
   <meta name="twitter:creator" content="@JherekHealy" />
   <link href='https://jherekhealy.github.io/blog/images/favicon.ico' rel='icon' type='image/x-icon'/>
-  <meta name="generator" content="Hugo 0.165.0">
+  <meta name="generator" content="Hugo 0.170.1">
   <link rel="alternate" href="https://jherekhealy.github.io/blog/index.xml" type="application/rss+xml" title="Jherek&#39;s Blog"><link rel="stylesheet" href="https://jherekhealy.github.io/blog/css/katex.min.css" />
   <link rel="stylesheet" href="https://jherekhealy.github.io/blog/fontawesome/css/brands.min.css" />
   <link rel="stylesheet" href="https://jherekhealy.github.io/blog/fontawesome/css/fontawesome.min.css" />
@@ -197,7 +197,7 @@
   
   
   
-  <i class="fas fa-calendar"></i>&nbsp;Posted on August 25, 2026
+  <i class="fas fa-calendar"></i>&nbsp;Posted on November 29, 2026
   
   
   
@@ -226,6 +226,48 @@
       <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
         
         <div class="posts-list">
+          
+            <article class="post-preview">
+    <a href="https://jherekhealy.github.io/blog/post/linear_total_variance_butterfly_arbitrage/">
+        <h2 class="post-title">Linear total variance interpolation can create butterfly arbitrage</h2>
+        
+        <h3 class="post-subtitle">
+            Two arbitrage-free slices do not guarantee an arbitrage-free interpolated slice in between. A counterexample from the sixth point one edition of the book.
+        </h3>
+        
+        
+        
+    </a>
+
+    <p class="post-meta">
+        <span class="post-meta">
+  
+  
+  
+  <i class="fas fa-calendar"></i>&nbsp;Posted on November 29, 2026
+  
+  
+  
+  
+    
+      &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Jherek Healy
+    
+  
+  
+</span>
+
+
+    </p>
+    <div class="post-entry">
+        
+        <p>Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance $w = \sigma^2 T$ along fixed forward log-moneyness $y = \ln(K/F)$, also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each $y$.</p>
+        <a href="https://jherekhealy.github.io/blog/post/linear_total_variance_butterfly_arbitrage/" class="post-read-more">[Read More]</a>
+        
+    </div>
+
+    
+
+</article>
           
             <article class="post-preview">
     <a href="https://jherekhealy.github.io/blog/post/burley_scrambling_beyond_the_fourth_dimension_part2/">
@@ -619,48 +661,6 @@ amplified in finite-difference based sensitivities based on the mean, reusing th
 
 </article>
           
-            <article class="post-preview">
-    <a href="https://jherekhealy.github.io/blog/post/rbf_collocation_of_2d_pde_and_precision/">
-        <h2 class="post-title">Julia and Python for the RBF collocation of a 2D PDE with multiple precision arithmetic</h2>
-        
-        <h3 class="post-subtitle">
-            This is not going to be a comparison between Julia and Python in general. I am sure there exists already many great articles on Julia vs. XYZ language available on the internet. The below is more a hands on Julia from a numerical scientist point of view, when applied to the RBF collocation of a 2D PDE.
-        </h3>
-        
-        
-        
-    </a>
-
-    <p class="post-meta">
-        <span class="post-meta">
-  
-  
-  
-  <i class="fas fa-calendar"></i>&nbsp;Posted on May 24, 2019
-  
-  
-  
-  
-    
-      &nbsp;|&nbsp;<i class="fas fa-user"></i>&nbsp;Jherek Healy
-    
-  
-  
-</span>
-
-
-    </p>
-    <div class="post-entry">
-        
-        <p>I was curious about using <a href="http://julialang.org">Julia</a>, mainly to access the <a href="http://arblib.org">Arb library</a> for arbitrary precision linear algebra. It is written by the author of Python <a href="http://mpmath.org/">mpmath</a> library, but its principle is quite different, and from the <a href="http://fredrikj.net/blog/2018/07/high-precision-linear-algebra-in-julia-bigfloat-vs-arb/">author&rsquo;s blog</a>, it is supposed to be much faster. Then, I also found python + numpy + scipy not so great at building large sparse matrices. It seemed relatively slow to me, numba does not work with scipy sparse matrices. Numba is in general not so nice to use, except to inline some very simple function. So I had previously thought of moving some of my code to Julia. Those remarks should be taken with a grain of salt, because I am no expert in numpy, scipy or numba.</p>
-        <a href="https://jherekhealy.github.io/blog/post/rbf_collocation_of_2d_pde_and_precision/" class="post-read-more">[Read More]</a>
-        
-    </div>
-
-    
-
-</article>
-          
         </div>
         
           <ul class="pager main-pager">
@@ -745,7 +745,7 @@ amplified in finite-difference based sensitivities based on the mean, reusing th
         </p>
         
         <p class="credits theme-by text-muted">
-          <a href="https://gohugo.io">Hugo v0.165.0</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
+          <a href="https://gohugo.io">Hugo v0.170.1</a> powered &nbsp;&bull;&nbsp; Theme <a href="https://github.com/halogenica/beautifulhugo">Beautiful Hugo</a> adapted from <a href="https://deanattali.com/beautiful-jekyll/">Beautiful Jekyll</a>
           
         </p>
       </div>
