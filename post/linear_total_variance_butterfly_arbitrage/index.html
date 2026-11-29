@@ -63,9 +63,9 @@
     "name" : "Jherek Healy"
   },
   "headline": "Linear total variance interpolation can create butterfly arbitrage",
-  "description" : "Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance $w = \\sigma^2 T$ along fixed forward log-moneyness $y = \\ln(K\/F)$, also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each $y$.\n",
+  "description" : "Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance \\(w = \\sigma^2 T\\) along fixed forward log-moneyness \\(y = \\ln(K\/F)\\), also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each \\(y\\).\n",
   "inLanguage" : "en",
-  "wordCount":  505 ,
+  "wordCount":  534 ,
   "datePublished" : "2026-11-29T00:00:00\u002b00:00",
   "dateModified" : "2026-11-29T00:00:00\u002b00:00",
   "image" : "https:\/\/jherekhealy.github.io\/blog\/images\/avatar@2x.png",
@@ -281,7 +281,7 @@
   <div class="row">
     <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
       <article role="main" class="blog-post">
-        <p>Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance $w = \sigma^2 T$ along fixed forward log-moneyness $y = \ln(K/F)$, also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each $y$.</p>
+        <p>Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance \(w = \sigma^2 T\) along fixed forward log-moneyness \(y = \ln(K/F)\), also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each \(y\).</p>
 <p>It does not guarantee the absence of butterfly arbitrage at the intermediate times. The sixth point one edition of my book, <em>Applied Quantitative Finance for Equity Derivatives</em>, now includes a counterexample in Chapter 7, which I summarise here.</p>
 
 <link rel="stylesheet" href="https://jherekhealy.github.io/blog/css/hugo-easy-gallery.css" />
@@ -297,13 +297,13 @@
 </div>
 
 <h2 id="the-density-condition">The density condition</h2>
-<p>Write $w^{\prime} = \partial w / \partial y$ and $w^{\prime\prime} = \partial^2 w / \partial y^2$. Following Gatheral and Jacquier, the implied density is positive if and only if</p>
+<p>Write \(w^{\prime} = \partial w / \partial y\) and \(w^{\prime\prime} = \partial^2 w / \partial y^2\). Following Gatheral and Jacquier, the implied density is positive if and only if</p>
 <p>$$
 g(y) = \left(1 - \frac{y\  w^{\prime}}{2w}\right)^2 - \frac{(w^{\prime})^2}{4}\left(\frac{1}{w} + \frac{1}{4}\right) + \frac{w^{\prime\prime}}{2} &gt; 0.
 $$</p>
-<p>The last two terms are linear or concave in $w$. The first term is convex in $u = 1 - y\  w^{\prime}/(2w)$. When we interpolate linearly, $w = (1-a)\  w_{j-1} + a\  w_j$, the first term falls below the interpolation of the two slices by roughly $a(1-a)(u_j - u_{j-1})^2$. If the two slices have very different skews at the same $y$, and one of them already has a small $g$, the interpolated slice can have $g &lt; 0$.</p>
+<p>The last two terms are linear or concave in \(w\). The first term is convex in \(u = 1 - y\  w^{\prime}/(2w)\). When we interpolate linearly, \(w = (1-a)\  w_{j-1} + a\  w_j\), the first term falls below the interpolation of the two slices by roughly \(a(1-a)(u_j - u_{j-1})^2\). If the two slices have very different skews at the same \(y\), and one of them already has a small \(g\), the interpolated slice can have \(g &lt; 0\).</p>
 <h2 id="the-example">The example</h2>
-<p>The surface used here is the one of Kahale (2004), with two expiries $T_1 = 0.175$ and $T_2 = 0.425$. Each slice is free of arbitrage on its own, with a margin on $g$. The figure below shows the implied volatilities (left) and $g$ (right, zoomed) for both slices and for the linear total variance interpolation at $t = 0.30$. I thank Fabien Le Floc&rsquo;h for the example.</p>
+<p>The surface used here is the arbitrage-free surface of Kahale (2004). For each of the first two expiries, \(T_1 = 0.175\) and \(T_2 = 0.425\), the total variance is interpolated against forward log-moneyness by a natural cubic spline through the quotes, with a few additional knots beyond the quotes. Each slice is free of arbitrage on its own, with a margin on \(g\). The figure below shows the implied volatilities (left) and \(g\) (right, zoomed) for both slices and for the linear total variance interpolation at \(t = 0.30\). I thank Fabien Le Floc&rsquo;h for the example.</p>
 
 
 <div class="box" >
@@ -317,10 +317,10 @@ $$</p>
   </figure>
 </div>
 
-<p>The interpolated slice has a negative $g$ around a forward log-moneyness of $0.33$, so it admits butterfly arbitrage, even though both slices at its ends do not. A margin on $g$ on each slice reduces the risk but does not remove it.</p>
+<p>The interpolated slice has a negative \(g\) around a forward log-moneyness of \(0.33\), so it admits butterfly arbitrage, even though both slices at its ends do not. A margin on \(g\) on each slice reduces the risk but does not remove it.</p>
 <h2 id="what-to-do-instead">What to do instead</h2>
 <p>The book notes two alternatives. Linear interpolation in call prices at fixed strike is free of static arbitrage, but it creates kinks in the local volatility at the expiries. Interpolation at fixed quantile, using the collocation methods described in Chapter 9, is free of arbitrage at all times, and the smile follows the quantiles.</p>
-<p>So linear total variance is a good default for calendar spreads, but it should be followed by a check on $g$ at every intermediate time, or replaced by one of the arbitrage-free alternatives when the expiries are far apart in skew.</p>
+<p>So linear total variance is a good default for calendar spreads, but it should be followed by a check on \(g\) at every intermediate time, or replaced by one of the arbitrage-free alternatives when the expiries are far apart in skew.</p>
 
 
         
