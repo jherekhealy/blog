@@ -157,3 +157,9 @@ figcaption p {
     margin: auto; /* override style in theme */
 }
 
+
+/* Centre figures (added for the blog: the theme left them on the left edge). */
+.box {
+    margin-left: auto;
+    margin-right: auto;
+}
