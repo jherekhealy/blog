@@ -65,7 +65,7 @@
   "headline": "Linear total variance interpolation can create butterfly arbitrage",
   "description" : "Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance \\(w = \\sigma^2 T\\) along fixed forward log-moneyness \\(y = \\ln(K\/F)\\), also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing in maturity at each \\(y\\).\n",
   "inLanguage" : "en",
-  "wordCount":  534 ,
+  "wordCount":  638 ,
   "datePublished" : "2026-11-29T00:00:00\u002b00:00",
   "dateModified" : "2026-11-29T00:00:00\u002b00:00",
   "image" : "https:\/\/jherekhealy.github.io\/blog\/images\/avatar@2x.png",
@@ -301,7 +301,9 @@
 <p>$$
 g(y) = \left(1 - \frac{y\  w^{\prime}}{2w}\right)^2 - \frac{(w^{\prime})^2}{4}\left(\frac{1}{w} + \frac{1}{4}\right) + \frac{w^{\prime\prime}}{2} &gt; 0.
 $$</p>
-<p>The last two terms are linear or concave in \(w\). The first term is convex in \(u = 1 - y\  w^{\prime}/(2w)\). When we interpolate linearly, \(w = (1-a)\  w_{j-1} + a\  w_j\), the first term falls below the interpolation of the two slices by roughly \(a(1-a)(u_j - u_{j-1})^2\). If the two slices have very different skews at the same \(y\), and one of them already has a small \(g\), the interpolated slice can have \(g &lt; 0\).</p>
+<p>All of \(w\), \(w^{\prime}\) and \(w^{\prime\prime}\) are evaluated at the same log-moneyness \(y\). For the interpolation, let \(T_{j-1} &lt; t &lt; T_j\) be the two expiries surrounding \(t\), and write \(w_{j-1}\) and \(w_j\) for the total variances of the two slices at that \(y\). The interpolation weight is \(a = (t - T_{j-1})/(T_j - T_{j-1})\), so that the interpolated total variance is \(w = (1-a)\ w_{j-1} + a\ w_j\). In the example, \(a = 1/2\) at \(t = 0.30\). Similarly, \(u_{j-1}\) and \(u_j\) are the values of \(u = 1 - y\ w^{\prime}/(2w)\) computed from each slice&rsquo;s own \(w\) and \(w^{\prime}\) at that \(y\).</p>
+<p>The last two terms of \(g\) are linear or concave in \(w\). The first term is \(u^2\), which is convex in \(u\). Because of this convexity, the first term of the interpolated slice falls below the linear interpolation of the two slices&rsquo; first terms by roughly \(a(1-a)(u_j - u_{j-1})^2\).</p>
+<p>If the two slices have very different skews at the same \(y\), and one of them already has a small \(g\), the interpolated slice can have \(g &lt; 0\).</p>
 <h2 id="the-example">The example</h2>
 <p>The surface used here is the arbitrage-free surface of Kahale (2004). For each of the first two expiries, \(T_1 = 0.175\) and \(T_2 = 0.425\), the total variance is interpolated against forward log-moneyness by a natural cubic spline through the quotes, with a few additional knots beyond the quotes. Each slice is free of arbitrage on its own, with a margin on \(g\). The figure below shows the implied volatilities (left) and \(g\) (right, zoomed) for both slices and for the linear total variance interpolation at \(t = 0.30\). I thank <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2175001">Fabien Le Floc&rsquo;h</a> for the example.</p>
 
